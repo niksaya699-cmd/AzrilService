@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azril Service Centre | Servis Mesin Cuci Jakarta</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+        :root{--biru:#0F4C81; --kuning:#FFC107; --abu:#F5F7FA; --gelap:#2D3748; --hijau-wa:#25D366;}
+        body{line-height:1.6;color:var(--gelap);background:#fff;}
+        .container{max-width:1200px;margin:0 auto;padding:0 20px;}
+
+        /* Header */
+        header{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);position:sticky;top:0;z-index:99;}
+        .nav-wrap{display:flex;justify-content:space-between;align-items:center;padding:15px 0;}
+        .logo{font-size:22px;font-weight:700;color:var(--biru);}
+        .logo span{color:var(--kuning);}
+        nav a{margin-left:18px;text-decoration:none;color:var(--gelap);font-weight:500;font-size:15px;}
+        nav a:hover{color:var(--biru);}
+        .menu-btn{display:none;font-size:28px;cursor:pointer;}
+
+        /* Hero */
+        .hero{background:linear-gradient(135deg,var(--biru) 0%,#1a64aa 100%);color:#fff;padding:80px 0;text-align:center;}
+        .hero h1{font-size:36px;margin-bottom:15px;}
+        .hero p{font-size:18px;margin-bottom:30px;max-width:700px;margin-left:auto;margin-right:auto;}
+        .btn{display:inline-block;padding:14px 32px;border-radius:6px;text-decoration:none;font-weight:600;transition:.3s;}
+        .btn-wa{background:var(--hijau-wa);color:#fff;}
+        .btn-wa:hover{background:#1fb855;transform:translateY(-2px);}
+
+        /* ===== TOMBOL WA MENGAMBANG ===== */
+        .wa-float{
+            position:fixed;
+            bottom:25px;
+            right:25px;
+            width:60px;
+            height:60px;
+            background:var(--hijau-wa);
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:32px;
+            color:#fff;
+            box-shadow:0 4px 12px rgba(0,0,0,.25);
+            z-index:999;
+            transition:all .3s ease;
+            text-decoration:none;
+        }
+        .wa-float:hover{
+            transform:scale(1.1);
+            background:#1fb855;
+        }
+        .wa-badge{
+            position:absolute;
+            top:-5px;
+            right:-5px;
+            background:red;
+            color:#fff;
+            font-size:11px;
+            font-weight:bold;
+            padding:2px 6px;
+            border-radius:50%;
+        }
+
+        /* Section Common */
+        .section{padding:60px 0;}
+        .section-title{text-align:center;font-size:30px;margin-bottom:50px;color:var(--biru);}
+        .bg-abu{background:var(--abu);}
+
+        /* Layanan */
+        .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;}
+        .card{background:#fff;padding:30px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.05);text-align:center;}
+        .card h3{margin:15px 0;color:var(--biru);font-size:20px;}
+        .card p{color:#666;}
+        .icon{font-size:40px;}
+
+        /* Ulasan / Testimoni */
+        .testimoni-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;}
+        .testimoni-card{background:#fff;padding:25px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.05);}
+        .bintang{color:#F59E0B;font-size:18px;margin-bottom:10px;}
+        .testimoni-card p{font-style:italic;color:#555;margin-bottom:15px;}
+        .testimoni-card .nama{font-weight:600;color:var(--biru);}
+
+        /* Tentang */
+        .tentang-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+        .tentang h2{color:var(--biru);font-size:28px;margin-bottom:20px;}
+        .tentang p{margin-bottom:15px;}
+
+        /* Form Pesan ke WhatsApp */
+        .form-box{max-width:550px;margin:0 auto;background:#fff;padding:35px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.05);}
+        .form-box h2{text-align:center;color:var(--biru);margin-bottom:25px;}
+        .form-group{margin-bottom:18px;}
+        .form-group label{display:block;margin-bottom:6px;font-weight:500;}
+        .form-group input, .form-group select, .form-group textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:15px;}
+        .form-group textarea{resize:vertical;min-height:100px;}
+        .btn-kirim{width:100%;padding:14px;background:var(--hijau-wa);color:#fff;border:none;border-radius:6px;font-size:16px;font-weight:bold;cursor:pointer;transition:.3s;}
+        .btn-kirim:hover{background:#1fb855;}
+        .info-kecil{margin-top:12px;font-size:13px;color:#777;text-align:center;}
+
+        /* Kontak */
+        .kontak{background:var(--biru);color:#fff;}
+        .kontak h2{text-align:center;font-size:30px;margin-bottom:40px;}
+        .kontak-info p{margin-bottom:12px;font-size:17px;}
+        .kontak-info strong{color:var(--kuning);}
+        .map-link{display:inline-block;margin-top:8px;background:rgba(255,255,255,.15);padding:10px 18px;border-radius:6px;color:#fff;text-decoration:none;}
+        .map-link:hover{background:rgba(255,255,255,.25);}
+
+        /* Footer */
+        footer{background:var(--gelap);color:#aaa;text-align:center;padding:25px 0;font-size:15px;}
+
+        /* Responsive */
+        @media(max-width:768px){
+            .menu-btn{display:block;}
+            nav{display:none;position:absolute;top:65px;left:0;right:0;background:#fff;padding:15px 0;box-shadow:0 4px 8px rgba(0,0,0,.1);}
+            nav a{display:block;margin:12px 20px;}
+            .hero h1{font-size:28px;}
+            .tentang-wrap{grid-template-columns:1fr;}
+            .wa-float{width:55px;height:55px;font-size:28px;bottom:20px;right:20px;}
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== TOMBOL WA MENGAMBANG ===== -->
+<a href="https://wa.me/6285692903378" target="_blank" class="wa-float">
+    💬
+    <span class="wa-badge">!</span>
+</a>
+
+<!-- Header -->
+<header>
+    <div class="container nav-wrap">
+        <div class="logo">Azril<span>Service</span></div>
+        <span class="menu-btn" onclick="toggleMenu()">☰</span>
+        <nav id="navMenu">
+            <a href="#beranda">Beranda</a>
+            <a href="#layanan">Layanan</a>
+            <a href="#ulasan">Ulasan</a>
+            <a href="#pesan">Pesan</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="beranda">
+    <div class="container">
+        <h1>Service Centre Mesin Cuci Terpercaya</h1>
+        <p>Azril Service Centre — Solusi cepat & profesional untuk semua merek mesin cuci. Berbasis Jakarta Utara, siap melayani 24 Jam!</p>
+        <a href="https://wa.me/6285692903378" target="_blank" class="btn btn-wa">💬 Hubungi via WhatsApp</a>
+    </div>
+</section>
+
+<!-- Layanan -->
+<section class="section bg-abu" id="layanan">
+    <div class="container">
+        <h2 class="section-title">Layanan Kami</h2>
+        <div class="grid-3">
+            <div class="card">
+                <div class="icon">🔧</div>
+                <h3>Servis Semua Merek</h3>
+                <p>Electrolux, Samsung, LG, Polytron, Sharp, Panasonic & lainnya</p>
+            </div>
+            <div class="card">
+                <div class="icon">🚚</div>
+                <h3>Datang ke Lokasi</h3>
+                <p>Layanan panggilan rumah di area Jakarta Utara & sekitarnya</p>
+            </div>
+            <div class="card">
+                <div class="icon">🛡️</div>
+                <h3>Garansi Jasa</h3>
+                <p>Garansi perbaikan & suku cadang terjamin kualitasnya</p>
+            </div>
+            <div class="card">
+                <div class="icon">⚡</div>
+                <h3>Penanganan Cepat</h3>
+                <p>Diagnosa akurat, penanganan langsung di tempat</p>
+            </div>
+            <div class="card">
+                <div class="icon">💰</div>
+                <h3>Harga Transparan</h3>
+                <p>Harga jelas, info biaya sebelum pengerjaan — tanpa biaya tersembunyi</p>
+            </div>
+            <div class="card">
+                <div class="icon">🧺</div>
+                <h3>Perawatan Berkala</h3>
+                <p>Perawatan drum minimal 2 tahun sekali agar mesin awet & bersih</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Ulasan / Testimoni -->
+<section class="section" id="ulasan">
+    <div class="container">
+        <h2 class="section-title">⭐ Kata Mereka</h2>
+        <div class="testimoni-grid">
+            <div class="testimoni-card">
+                <div class="bintang">⭐⭐⭐⭐⭐</div>
+                <p>"Pelayanan cepat dan sangat teliti. Mesin cuci saya yang bermasalah sudah normal kembali. Teknisinya ramah dan harganya jujur. Sangat direkomendasikan!"</p>
+                <div class="nama">— Bu Siti, Jakarta Utara</div>
+            </div>
+            <div class="testimoni-card">
+                <div class="bintang">⭐⭐⭐⭐⭐</div>
+                <p>"Datang tepat waktu, penjelasannya jelas, dan pengerjaan rapi. Harga terjangkau dan ada garansi jasanya. Pasti pakai jasa Azril Service lagi kalau butuh!"</p>
+                <div class="nama">— Pak Budi, Tanjung Priok</div>
+            </div>
+            <div class="testimoni-card">
+                <div class="bintang">⭐⭐⭐⭐⭐</div>
+                <p>"Respon cepat, bisa datang ke rumah, dan masalah langsung teratasi. Terima kasih banyak! Sekali lagi terima kasih Azril Service — pekerjaan bagus dan profesional 👍"</p>
+                <div class="nama">— Pak Ahmad, Kebon Bawang</div>
+            </div>
+            <div class="testimoni-card">
+                <div class="bintang">⭐⭐⭐⭐⭐</div>
+                <p>"Sudah lama cari servis mesin cuci yang terpercaya, akhirnya ketemu di sini. Hasil kerja memuaskan dan suku cadang berkualitas. Sangat puas dengan pelayanannya!"</p>
+                <div class="nama">— Bu Dewi, Jakarta Utara</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tentang -->
+<section class="section bg-abu tentang" id="tentang">
+    <div class="container tentang-wrap">
+        <div>
+            <h2>Tentang Azril Service Centre</h2>
+            <p>Kami adalah penyedia jasa servis mesin cuci yang berpengalaman, berbasis di Jakarta Utara. Fokus kami: penanganan profesional, jujur, dan harga terjangkau.</p>
+            <p>Menangani kerusakan umum hingga berat: tidak berputar, bocor air, tidak menyala, mesin berisik, pengering mati, dan masalah kelistrikan.</p>
+            <p>💡 <strong>Saran Kami:</strong> Lakukan perawatan berkala mesin cuci front loading minimal 2 tahun sekali, biar tetap bersih di dalam drum dan awet pemakaiannya.</p>
+        </div>
+        <div style="background:#fff;padding:30px;border-radius:10px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.05);">
+            <p style="font-size:60px;">🧺</p>
+            <p style="font-weight:600;color:var(--biru);font-size:18px;">Siap Membantu Mesin Cuci Anda Kembali Normal<br>⏰ Buka 24 Jam</p>
+        </div>
+    </div>
+</section>
+
+<!-- Form Pesan ke WhatsApp -->
+<section class="section" id="pesan">
+    <div class="container">
+        <h2 class="section-title">📩 Pesan Langsung ke WhatsApp</h2>
+        <div class="form-box">
+            <form id="whatsappForm">
+                <div class="form-group">
+                    <label for="nama">Nama Anda *</label>
+                    <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" required>
+                </div>
+                <div class="form-group">
+                    <label for="hp">Nomor WhatsApp / Telepon *</label>
+                    <input type="tel" id="hp" name="hp" placeholder="Contoh: 0812xxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label for="layanan">Jenis Layanan</label>
+                    <select id="layanan" name="layanan">
+                        <option value="Servis Perbaikan">Servis Perbaikan Mesin Cuci</option>
+                        <option value="Perawatan Berkala">Perawatan Berkala / Pembersihan Drum</option>
+                        <option value="Ganti Sparepart">Ganti Suku Cadang</option>
+                        <option value="Konsultasi">Konsultasi Masalah</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="pesan">Keluhan / Pesan Tambahan</label>
+                    <textarea id="pesan" name="pesan" placeholder="Ceritakan keluhan mesin cuci Anda, alamat lengkap, atau waktu yang pas..."></textarea>
+                </div>
+                <button type="submit" class="btn-kirim">💬 Kirim ke WhatsApp</button>
+                <p class="info-kecil">Pesan akan langsung terbuka di WhatsApp Anda</p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Kontak -->
+<section class="section kontak" id="kontak">
+    <div class="container">
+        <h2>📞 Hubungi Kami</h2>
+        <div class="kontak-info" style="max-width:600px;margin:0 auto;">
+            <p><strong>Nama:</strong> Azril Service Centre</p>
+            <p><strong>📱 WhatsApp/Telpon:</strong> <a href="https://wa.me/6285692903378" style="color:#FFC107;text-decoration:none;">+62 856-9290-3378</a></p>
+            <p><strong>📍 Alamat:</strong> Jl. Swasembada Barat IX No.47 RT.1/RW.13, Kebon Bawang, Kec. Tj. Priok, Jakarta Utara, DKI Jakarta, 14320</p>
+            <a href="https://maps.app.goo.gl/gJZVChggutQyfoVg7?g_st=ic" target="_blank" class="map-link">📍 Buka di Google Maps</a>
+            <p style="margin-top:15px;"><strong>🕐 Jam Operasional:</strong> Buka 24 Jam</p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Azril Service Centre — Servis Mesin Cuci Jakarta Utara. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+function toggleMenu(){
+    const menu = document.getElementById('navMenu');
+    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+}
+
+document.getElementById('whatsappForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const nama = document.getElementById('nama').value;
+    const hp = document.getElementById('hp').value;
+    const layanan = document.getElementById('layanan').value;
+    const pesan = document.getElementById('pesan').value || '-';
+    
+    const text = `Halo Azril Service Centre! 👋
+
+Saya: ${nama}
+No. HP: ${hp}
+Jenis Layanan: ${layanan}
+
+Keluhan/Pesan:
+${pesan}
+
+Mohon info & penanganannya. Terima kasih!`;
+
+    window.open('https://wa.me/6285692903378?text=' + encodeURIComponent(text), '_blank');
+    this.reset();
+});
+</script>
+
+</body>
+</html>
